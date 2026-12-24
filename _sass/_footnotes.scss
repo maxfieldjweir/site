@@ -1,6 +1,6 @@
 /* =Footnotes (Barefoot) */
 $footnote-width: 340px;
-$footnote-text: 16px;
+$footnote-text: 14px;
 
 .footnote-container {
     display: inline-block;
@@ -15,7 +15,7 @@ $footnote-text: 16px;
     margin: 0px 2px;
     padding: 0px 5px;
     border: 0px;
-    font: 700 13px/20px 'Inconsolata', monospace;
+    font: 700 12px/20px $font;
     color: $iron;
     background-color: darken($dorian, 9%);
     cursor: pointer;

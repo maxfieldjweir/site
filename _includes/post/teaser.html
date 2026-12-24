@@ -1,0 +1,9 @@
+<li class="post-teaser">
+    <a href="{{ post.url | prepend: site.baseurl }}">
+        <span class="post-teaser__title">{{ post.title }}</span>
+        <span class="post-teaser__date">{{ post.date | date: "%d %B %Y" }}</span>
+    </a>
+    {% if post.excerpt %}
+        <p class="post-teaser__excerpt">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 45 }}</p>
+    {% endif %}
+</li>

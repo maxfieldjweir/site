@@ -1,6 +1,6 @@
 /* =Base */
 body {
-    font-family: 'Inconsolata', ;
+    font-family: $font;
     color: $iron;
     background-color: $dorian;
 }
@@ -15,9 +15,23 @@ a {
     }
 }
 
-p {
-    font-size: 20px;
-    line-height: 32px;
+p,
+.content li {
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+/* Links inside text */
+p a,
+.content a,
+.page-title__subtitle a {
+    color: $iron;
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+
+    &:hover { text-decoration-thickness: 2px; }
 }
 
 img {
@@ -50,7 +64,7 @@ blockquote {
 
     p {
         display: inline;
-        font-size: 20px;
+        font-size: 17px;
         color: $cloudy;
         font-weight: 400;
         &:before { content: "“ "; }
@@ -77,7 +91,7 @@ strong {
 }
 
 .logo {
-    font-size: 50px;
+    font-size: 40px;
     font-weight: 700;
     color: $iron;
     display: block;
@@ -85,7 +99,7 @@ strong {
 
 .menu {
     color: $cloudy;
-    font-size: 18px;
+    font-size: 16px;
     margin:0px;
     margin-top: 6px;
     padding: 0px;
@@ -111,7 +125,7 @@ strong {
     color: $cloudy;
     list-style-type: none;
     margin: 0px;
-    margin-top: 21px;
+    margin-top: 15px;
     padding: 0px;
 }
 
@@ -123,7 +137,15 @@ strong {
 }
 
 .social-links__entry a {
-    font-weight: 400;
+    display: block;
+    color: #000000;
+}
+
+.social-links__entry svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
 }
 
 /* =Titles */
@@ -135,12 +157,14 @@ strong {
 
 .page-title__text {
     font-weight: 700;
-    font-size: 70px;
+    font-size: 56px;
 }
 
 .page-title__subtitle {
     font-weight: 400;
-    font-size: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-top: 10px;
     color: $cloudy;
 }
 
@@ -149,11 +173,11 @@ strong {
 }
 
 .post-title__text {
-    font-size: 40px;
+    font-size: 34px;
 }
 
 .post-title__subtitle {
-    font-size: 20px;
+    font-size: 17px;
 }
 
 /* =Post teasers */
@@ -169,12 +193,22 @@ strong {
 }
 
 .post-teaser__title {
-    font-size: 22px;
+    font-size: 20px;
     color: $iron;
 }
 
+.post-teaser__excerpt {
+    margin: 8px 0px 0px;
+    max-width: 580px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: $cloudy;
+}
+
 .post-teaser__date {
-    font-size: 16px;
+    font-size: 14px;
+    line-height: 28px;
     float: right;
     vertical-align: middle;
     color: $cloudy;
@@ -256,9 +290,22 @@ strong {
 
 @media (max-width: 800px) {
     /* =Base */
-    p {
-        font-size: 16px;
-        line-height: 1.6;
+    p,
+    .content li {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .menu {
+        font-size: 15px;
+    }
+
+    .menu__entry {
+        margin-right: 20px;
     }
 
     .wrapper {
@@ -280,11 +327,11 @@ strong {
     }
 
     .page-title__text {
-        font-size: 40px;
+        font-size: 34px;
     }
 
     .page-title__subtitle {
-        font-size: 18px;
+        font-size: 15px;
     }
 
     .post-teaser__title {
@@ -292,9 +339,15 @@ strong {
         @include centered-block();
     }
 
+    .post-teaser__excerpt {
+        margin: 8px auto 0px;
+        text-align: center;
+        font-size: 14px;
+    }
+
     .post-teaser__date {
-        font-size: 16px;
-        margin-top: 10px;
+        font-size: 13px;
+        margin-top: 6px;
         float: none;
         @include centered-block();
     }
@@ -304,10 +357,10 @@ strong {
     }
 
     .post-title__text {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     .post-title__subtitle {
-        font-size: 18px;
+        font-size: 15px;
     }
 }

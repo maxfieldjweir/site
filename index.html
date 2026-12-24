@@ -1,18 +1,13 @@
 ---
 layout: page
 title: Blog
-subtitle: Updates, essays, games and photography
+subtitle: Updates, essays, game development, and photography - see <a href="https://substack.com/@maxfieldjweir">Substack</a> for more.
 sitemap:
   priority: 0.9
 ---
 
 <ul class="list-posts">
     {% for post in site.posts %}
-        <li class="post-teaser">
-            <a href="{{ post.url | prepend: site.baseurl }}">
-                <span class="post-teaser__title">{{ post.title }}</span>
-                <span class="post-teaser__date">{{ post.date | date: "%d %B %Y" }}</span>
-            </a>
-        </li>
+        {% include post/teaser.html %}
     {% endfor %}
 </ul>

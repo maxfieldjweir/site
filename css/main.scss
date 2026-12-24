@@ -8,10 +8,14 @@ sitemap:
 /* =Colors */
 $dorian: #F5F5F5;
 $iron: #333333;
-$cloudy: #828282;
+$cloudy: #6B6B6B;
+
+/* =Font: used everywhere on the main site */
+$font: 'IBM Plex Mono', Menlo, Consolas, monospace;
 
 @import
     "mixins",
+    "fonts",
     "default",
     "footnotes",
     "404"
