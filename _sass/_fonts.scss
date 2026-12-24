@@ -1,4 +1,6 @@
-/* =Font files, kept on the site so nothing loads from Google */
+/* =Font files, kept on the site so nothing loads from Google.
+   Each block gives a font its name and says which file in assets/fonts/ to use.
+   A font is only downloaded if css/main.scss uses its name. */
 @font-face {
     font-family: 'IBM Plex Mono';
     font-weight: 400;
@@ -26,4 +28,21 @@
     font-style: italic;
     font-display: swap;
     src: url('/assets/fonts/ibm-plex-mono-latin-700-italic.woff2') format('woff2');
+}
+
+/* =Headings */
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-weight: 700;
+    font-display: swap;
+    src: url('/assets/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+}
+
+/* To use Buse: put the file in assets/fonts/ as buse.otf,
+   then change 'IBM Plex Sans' to 'Buse' in css/main.scss */
+@font-face {
+    font-family: 'Buse';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/assets/fonts/buse.otf');
 }

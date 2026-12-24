@@ -10,8 +10,10 @@ $dorian: #F5F5F5;
 $iron: #333333;
 $cloudy: #6B6B6B;
 
-/* =Font: used everywhere on the main site */
+/* =Fonts. The first name in each list is the one used; the rest are fallbacks.
+   Each name must match a font-family in _sass/_fonts.scss */
 $font: 'IBM Plex Mono', Menlo, Consolas, monospace;
+$heading-font: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
 
 @import
     "mixins",

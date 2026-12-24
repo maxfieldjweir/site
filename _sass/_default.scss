@@ -21,6 +21,17 @@ p,
     line-height: 1.75;
 }
 
+/* Headings */
+.logo,
+.page-title__text,
+.post-teaser__title,
+.content h1,
+.content h2,
+.content h3,
+.content h4 {
+    font-family: $heading-font;
+}
+
 /* Links inside text */
 p a,
 .content a,
