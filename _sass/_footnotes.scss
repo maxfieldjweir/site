@@ -1,0 +1,86 @@
+/* =Footnotes (Barefoot) */
+$footnote-width: 340px;
+$footnote-text: 16px;
+
+.footnote-container {
+    display: inline-block;
+    position: relative;
+}
+
+.footnote-button {
+    position: relative;
+    top: -5px;
+    min-width: 20px;
+    height: 20px;
+    margin: 0px 2px;
+    padding: 0px 5px;
+    border: 0px;
+    font: 700 13px/20px 'Inconsolata', monospace;
+    color: $iron;
+    background-color: darken($dorian, 9%);
+    cursor: pointer;
+
+    &:before { content: attr(data-fn-number); }
+
+    /* A bigger area to tap than the number itself */
+    &:after {
+        content: "";
+        position: absolute;
+        top: -8px; right: -4px; bottom: -8px; left: -4px;
+    }
+
+    &:hover,
+    &.is-active {
+        color: $dorian;
+        background-color: $iron;
+    }
+}
+
+.bf-footnote {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 10;
+    margin: 32px 0px;
+    background-color: #FFFFFF;
+    border: 1px solid $iron;
+
+    &.footnote-is-top {
+        top: auto;
+        bottom: 0px;
+    }
+}
+
+.footnote-wrapper {
+    width: $footnote-width;
+    max-width: 86vw;
+}
+
+.footnote-content {
+    max-height: 260px;
+    padding: 16px 18px;
+    overflow: auto;
+    text-align: left;
+    overflow-wrap: break-word;
+    outline: none;
+
+    p {
+        margin: 0px 0px 10px;
+        font-size: $footnote-text;
+        line-height: 1.5;
+
+        &:last-child { margin-bottom: 0px; }
+    }
+}
+
+/* Barefoot needs this element, but the little arrow isn't shown */
+.footnote-tooltip {
+    position: absolute;
+    visibility: hidden;
+}
+
+/* The ordinary list, for anyone without JavaScript */
+.footnotes {
+    margin-top: 70px;
+    p { font-size: $footnote-text; line-height: 1.5; }
+}

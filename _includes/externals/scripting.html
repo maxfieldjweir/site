@@ -1,0 +1,6 @@
+<script src="{{ "/assets/vendor/highlight/highlight.pack.js" | prepend: site.baseurl }}"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+{% if content contains 'class="footnotes"' %}
+<script src="{{ "/assets/vendor/barefoot/barefoot.min.js" | prepend: site.baseurl }}"></script>
+<script src="{{ "/assets/vendor/barefoot/start.js" | prepend: site.baseurl }}"></script>
+{% endif %}

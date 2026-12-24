@@ -1,0 +1,90 @@
+{%- comment -%}
+  Layout for every page of the photo site: projects, the front page and Info.
+  Projects are folders in /photos. See photos/_template/index.md to add one.
+{%- endcomment -%}
+{%- assign settings = site.data.photos -%}
+{%- assign projects = site.pages | where: "layout", "photos" | where: "type", "project" | sort: "order" -%}
+{%- if page.type == "front" -%}{%- assign project = projects | first -%}{%- else -%}{%- assign project = page -%}{%- endif -%}
+{%- assign has_zoom = false -%}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.type == "front" %}{{ settings.name }}, photographs{% else %}{{ project.title | escape }}, {{ settings.name }}{% endif %}</title>
+{% if project.summary %}<meta name="description" content="{{ project.summary | strip_html | strip_newlines | escape }}">{% endif %}
+<link rel="canonical" href="{{ project.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/photos/assets/photos.css' | relative_url }}">
+</head>
+<body>
+<div class="page">
+
+<header class="side">
+<a class="name" href="{{ settings.home }}">{{ settings.name }}</a>
+<nav class="projects" aria-label="Projects">
+<ul>
+{%- for p in projects %}
+<li><a href="{{ p.url | relative_url }}"{% if p.url == project.url %} aria-current="page"{% endif %}>{{ p.title | escape }}{% if p.year %}, {{ p.year }}{% endif %}</a></li>
+{%- endfor %}
+</ul>
+</nav>
+<ul class="contact">
+<li><a href="{{ '/photos/info/' | relative_url }}"{% if page.type == "info" %} aria-current="page"{% endif %}>Info</a></li>
+{%- if settings.email and settings.email != "" %}
+<li><a href="mailto:{{ settings.email }}">Email</a></li>
+{%- endif %}
+</ul>
+</header>
+
+<main>
+<h1 class="visually-hidden">{{ project.title | escape }}</h1>
+{%- if page.type == "info" %}
+<div class="statement">{{ content }}</div>
+{%- else %}
+{%- if project.statement %}
+<div class="statement">{{ project.statement | markdownify }}</div>
+{%- endif %}
+{%- for image in project.images %}
+{%- assign src = image.file | prepend: project.url | relative_url %}
+{%- assign caption = "" | split: "" %}
+{%- if image.title %}{% assign caption = caption | push: image.title %}{% endif %}
+{%- if image.dimensions %}{% assign caption = caption | push: image.dimensions %}{% endif %}
+{%- if image.year %}{% assign caption = caption | push: image.year %}{% endif %}
+<figure{% if image.width %} style="width: {{ image.width }}"{% endif %}>
+{%- if image.zoom %}
+{%- assign has_zoom = true %}
+{%- assign zoom_src = src %}
+{%- if image.zoom != true %}
+{%- if image.zoom contains "://" %}{% assign zoom_src = image.zoom %}{% else %}{% assign zoom_src = image.zoom | prepend: project.url | relative_url %}{% endif %}
+{%- endif %}
+<div class="plate" data-zoom="{{ zoom_src }}">
+<img src="{{ src }}" alt="{{ image.alt | escape }}"{% if forloop.index > 1 %} loading="lazy"{% endif %}>
+</div>
+{%- else %}
+<img src="{{ src }}" alt="{{ image.alt | escape }}"{% if forloop.index > 1 %} loading="lazy"{% endif %}>
+{%- endif %}
+<figcaption>
+<span>{{ caption | join: " – " | escape }}</span>
+{%- if image.zoom %}
+<span class="zoom" role="group" aria-label="Zoom" hidden>
+<button type="button" data-out aria-label="Zoom out" disabled>−</button>
+<button type="button" data-in aria-label="Zoom in">+</button>
+</span>
+{%- endif %}
+</figcaption>
+</figure>
+{%- endfor %}
+{%- endif %}
+<p class="copyright">© {{ site.time | date: "%Y" }} {{ settings.name }}</p>
+</main>
+
+</div>
+{%- if has_zoom %}
+<script>
+window.PHOTO_ZOOM = {{ settings.zoom | jsonify }};
+window.PHOTO_ZOOM.library = "{{ '/photos/assets/openseadragon.min.js' | relative_url }}";
+</script>
+<script src="{{ '/photos/assets/zoom.js' | relative_url }}" defer></script>
+{%- endif %}
+</body>
+</html>

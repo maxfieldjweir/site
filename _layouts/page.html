@@ -1,10 +1,8 @@
 ---
 layout: default
 ---
-{%- assign tone = page.tone | default: "soft" -%}
-{% if page.title %}
-  {% include hero.html title=page.title tone=tone index=page.index num=page.num sub=page.subtitle %}
-{% endif %}
-<article class="page prose">
-  {{ content }}
-</article>
+{% include page/title.html %}
+
+{{ content }}
+
+{% include page/explore.html %}

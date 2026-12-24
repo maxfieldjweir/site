@@ -5,14 +5,6 @@ source "https://rubygems.org"
 # which uses Ruby 3.3 and the same Jekyll version pinned here.
 gem "jekyll", "~> 4.3"
 
-# Plugins. These are also listed in _config.yml so Jekyll loads them.
-group :jekyll_plugins do
-  gem "jekyll-feed",      "~> 0.17"
-  gem "jekyll-seo-tag",   "~> 2.8"
-  gem "jekyll-sitemap",   "~> 1.4"
-  gem "jekyll-paginate",  "~> 1.1"
-end
-
 # Stdlib gems unbundled in Ruby 3.4+. Harmless on older Ruby; needed on 3.4 / 4.0+
 # so plugins like jekyll-feed don't blow up on `require 'csv'` etc.
 gem "csv"

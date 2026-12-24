@@ -1,0 +1,77 @@
+/* The dials. Most design changes only need these. */
+:root {
+  --font: Arial, Helvetica, sans-serif;
+  --text-size: 14px;
+  --caption-size: 12px;
+
+  --background: #ffffff;
+  --text: #000000;
+  --grey: #767676;          /* captions and the projects you're not looking at */
+
+  --edge: 40px;             /* white space around the page */
+  --list-width: 200px;      /* the project list */
+  --column-gap: 80px;       /* between the list and the images */
+  --image-max-width: 1040px;
+  --image-max-height: 88vh; /* 88% of the window, so a whole picture fits on screen */
+  --image-gap: 120px;       /* between one image and the next */
+}
+
+/* Phones and narrow windows */
+@media (max-width: 760px) {
+  :root {
+    --edge: 20px;
+    --image-gap: 64px;
+  }
+}
+
+/* The workings. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--background); color: var(--text); font: var(--text-size)/1.45 var(--font); }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.page { display: grid; grid-template-columns: var(--list-width) minmax(0, 1fr); column-gap: var(--column-gap); padding: var(--edge); }
+.side { position: sticky; top: var(--edge); align-self: start; max-height: calc(100vh - 2 * var(--edge)); overflow-y: auto; }
+.name { font-weight: 700; }
+.projects, .contact { margin-top: 32px; }
+.projects a, .contact a { display: block; padding: 3px 0; color: var(--grey); }
+.side a[aria-current] { color: var(--text); }
+
+main { max-width: var(--image-max-width); }
+.statement { max-width: 520px; }
+.statement > :first-child { margin-top: 0; }
+.statement > :last-child { margin-bottom: 0; }
+.statement a { text-decoration: underline; }
+
+figure { width: fit-content; max-width: 100%; margin: var(--image-gap) 0 0; }
+.statement + figure { margin-top: 80px; }
+.visually-hidden + figure { margin-top: 0; }
+figure img { display: block; max-width: 100%; max-height: var(--image-max-height); width: auto; height: auto; }
+figure[style] img { width: 100%; max-height: none; }
+figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 10px; font-size: var(--caption-size); color: var(--grey); }
+
+.plate { position: relative; }
+.viewer { position: absolute; inset: 0; background: var(--background); cursor: grab; }
+.viewer:active { cursor: grabbing; }
+.viewer[hidden] { display: none; }
+.zoom { display: flex; flex: none; margin: -12px -14px -12px 0; }
+.zoom[hidden] { display: none; }
+.zoom button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 18px var(--font); cursor: pointer; }
+.zoom button:disabled { opacity: 0.25; cursor: default; }
+
+.copyright { margin: var(--image-gap) 0 0; font-size: var(--caption-size); color: var(--grey); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .page { display: block; }
+  .side { position: static; max-height: none; display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .name { order: 1; padding: 6px 0; }
+  .contact { order: 2; margin: 0; display: flex; gap: 20px; }
+  .projects { order: 3; width: 100%; margin-top: 16px; }
+  .projects a, .contact a { padding: 6px 0; }
+  main { margin-top: 40px; }
+  .statement + figure { margin-top: 48px; }
+  figure[style] { width: 100% !important; }
+}

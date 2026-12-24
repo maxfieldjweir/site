@@ -1,0 +1,12 @@
+# Settings for the photo site. Change a value, save, commit.
+
+name: Maxfield Weir
+home: /                      # where your name links to (the main site)
+email: ""                    # your public address. Left empty, the Email link is hidden
+
+zoom:
+  step: 1.6                  # how much each press of + or - zooms. 1.3 is gentle, 2 is brisk
+  max: 1                     # how far in you can go. 1 = actual pixels, 2 = twice that (soft)
+  speed: 0.8                 # seconds the zoom takes to settle. 0 = instant
+  scroll_wheel: false        # true lets the mouse wheel zoom a plate once it's open
+  double_click: true         # double-click (or double-tap) zooms in once a plate is open

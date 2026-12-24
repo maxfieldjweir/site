@@ -1,13 +1,23 @@
-<nav class="nav wrap" aria-label="Primary">
-  <ul>
-    {% for item in site.nav %}
-      <li>
-        <a href="{{ item.url | relative_url }}"
-           {% if page.url == item.url %}aria-current="page"{% endif %}>
-          {% if item.index %}<span class="num">{{ item.index }}</span>{% endif %}
-          <span>{{ item.title }}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-</nav>
+<header class="header">
+    <div class="navigation">
+        <a href="/" class="logo">{{ site.title }}</a>
+
+        <ul class="menu">
+            <li class="menu__entry"><a href="{{ '/about' | prepend: site.baseurl }}">About</a></li>
+            <li class="menu__entry"><a href="{{ '/' | prepend: site.baseurl }}">Blog</a></li>
+            <li class="menu__entry"><a href="{{ '/photos/' | prepend: site.baseurl }}">Photography</a></li>
+        </ul>
+    </div>
+
+    <ul class="social-links">
+        {% if site.author.substack %}
+            <li class="social-links__entry"><a href="{{ site.author.substack }}">Substack</a></li>
+        {% endif %}
+        {% if site.author.bluesky %}
+            <li class="social-links__entry"><a href="https://bsky.app/profile/{{ site.author.bluesky }}">Bluesky</a></li>
+        {% endif %}
+        {% if site.author["itch.io"] %}
+            <li class="social-links__entry"><a href="{{ site.author["itch.io"] }}">itch.io</a></li>
+        {% endif %}
+    </ul>
+</header>

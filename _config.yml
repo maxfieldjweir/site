@@ -1,102 +1,28 @@
-# ──────────────────────────────────────────────────────────────────
-# SITE
-# ──────────────────────────────────────────────────────────────────
-title: "Maxfield Weir"
-tagline: "philosophy / fiction / essays / updates"
-description: >-
-  A personal site for writing, photography, and tabletop role-playing games.
-author: "Maxfield Weir"
-email: "maxfieldjweir@me.com"
+# Site settings
+title: Maxfield Weir
+description: >
+  A personal site for updates and reviews, game-making progress, photography, and everything else.
 
-# Set this to your GitHub Pages URL once you know it.
-# For user/organisation sites: https://<user>.github.io
-# For project sites:           https://<user>.github.io/<repo>
-url: "https://maxfieldjweir.com"
 baseurl: ""
-
-# ──────────────────────────────────────────────────────────────────
-# BUILD
-# ──────────────────────────────────────────────────────────────────
-markdown: kramdown
-highlighter: rouge
+url: "https://maxfieldjweir.com"
 permalink: /:categories/:year/:month/:day/:title/
 timezone: Europe/London
 
-# Plugins available on GitHub Pages without custom build.
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-  - jekyll-paginate
+author:
+  fullname: Maxfield Weir
+  substack: https://substack.com/@maxfieldjweir
+  photography: 
+  ink-and-omen: https://inkandomen.games
+  itch.io: https://inkandomen.itch.io
+  bluesky: maxfieldjweir.bsky.social
 
-paginate: 10
-paginate_path: "/page/:num/"
+# Syntax highlighting
+highlightstyle: 'aqua'
+styles: [agate, androidstudio, arta, asceti, atelier-cave.dark, atelier-cave.light, atelier-dune.dark, atelier-dune.light, atelier-estuary.dark, atelier-estuary.light, atelier-forest.dark, atelier-forest.light, atelier-heath.dark, atelier-heath.light, atelier-lakeside.dark, atelier-lakeside.light, atelier-plateau.dark, atelier-plateau.light, atelier-savanna.dark, atelier-savanna.light, atelier-seaside.dark, atelier-seaside.light, atelier-sulphurpool.dark, atelier-sulphurpool.light, brown_paper, codepen-embed, color-brewer, dark, darkula, default, docco, far, foundation, github, github-gist, googlecode, grayscale, hopscotch, hybrid, idea, ir_black, kimbie.dark, kimbie.light, magula, mono-blue, monokai, monokai_sublime, obsidian, paraiso.dark, paraiso.light, pojoaque, railscast, rainbow, school_book, solarized_dark, solarized_light, styles_list.txt, sunburst, tomorrow, tomorrow-night-blue, tomorrow-night-bright, tomorrow-night, tomorrow-night-eightie, v, xcode, zenburn]
 
-# ──────────────────────────────────────────────────────────────────
-# COLLECTIONS
-# ──────────────────────────────────────────────────────────────────
-collections:
-  photo_projects:
-    output: true
-    permalink: /photography/:path/
-  ttrpg:
-    output: true
-    permalink: /ttrpg/:path/
+# Handling Reading
+exclude: ["README.md", "README.html"]
 
-# ──────────────────────────────────────────────────────────────────
-# DEFAULTS
-# ──────────────────────────────────────────────────────────────────
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
-  - scope:
-      path: ""
-      type: photo_projects
-    values:
-      layout: photo-project
-  - scope:
-      path: ""
-      type: ttrpg
-    values:
-      layout: ttrpg
-
-# ──────────────────────────────────────────────────────────────────
-# CATEGORIES (used by the navigation + archive pages)
-# ──────────────────────────────────────────────────────────────────
-categories_list:
-  - philosophy
-  - fiction
-  - essays
-  - updates
-
-# ──────────────────────────────────────────────────────────────────
-# NAV (top-level links). `tone` drives the hero panel colour:
-#   ink    → black panel, paper text
-#   accent → orange panel, paper text
-#   soft   → mid-grey panel, ink text
-# `index` is the small mono ordinal (e.g. 1.0, 2.0) shown in the corner.
-# ──────────────────────────────────────────────────────────────────
-nav:
-  - { title: "Index",       url: "/",                     index: "0.0", tone: "accent" }
-  - { title: "Philosophy",  url: "/category/philosophy/", index: "1.0", tone: "ink"    }
-  - { title: "Fiction",     url: "/category/fiction/",    index: "2.0", tone: "soft"   }
-  - { title: "Essays",      url: "/category/essays/",     index: "3.0", tone: "ink"    }
-  - { title: "Updates",     url: "/category/updates/",    index: "4.0", tone: "accent" }
-  - { title: "Photography", url: "/photography/",         index: "5.0", tone: "ink"    }
-  - { title: "TTRPG",       url: "/ttrpg/",               index: "6.0", tone: "accent" }
-  - { title: "About",       url: "/about/",               index: "7.0", tone: "soft"   }
-
-# ──────────────────────────────────────────────────────────────────
-# EXCLUDE
-# ──────────────────────────────────────────────────────────────────
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - node_modules
-  - README.md
-  - .sass-cache
-  - .jekyll-cache
+# Build settings
+highlighter: null
+markdown: kramdown
