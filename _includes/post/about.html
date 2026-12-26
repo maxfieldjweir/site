@@ -3,5 +3,6 @@
     <div class="about__text">
         Written by <strong> {% if page.author.fullname %} {{ page.author.fullname }} {% else %} {{ site.author.fullname }} {% endif %}</strong>
         on <strong>{{ page.date | date: "%d %B %Y" }}</strong>
+        {% if page.canonical_url %}<br>First published on <a href="{{ page.canonical_url }}">Substack</a>{% endif %}
     </div>
 </div>
